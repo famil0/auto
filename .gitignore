@@ -1,0 +1,42 @@
+# Maven build kimenet
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Lefordított Java fájlok és csomagok (ha kézzel is futtatsz javac-ot)
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Java crash és debug naplók
+hs_err_pid*
+replay_pid*
+
+# Neovim / Vim ideiglenes fájlok
+*.swp
+*.swo
+*~
+.netrwhist
+Session.vim
+
+# Eclipse JDT Language Server (jdtls) workspace/cache fájlok
+.project
+.classpath
+.settings/
+.factorypath
+
+# Linux fájlkezelő és rendszerfájlok
+.directory
+.Trash-*
