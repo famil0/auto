@@ -19,10 +19,10 @@ class MenuPanel extends JPanel {
         JLabel menuLabel = new JLabel("Menu");
         add(menuLabel);
 
-        JButton showCarsListBtn = createMenuButton("Cars");
+        JButton showCarsListBtn = createMenuButton("Show Cars");
         showCarsListBtn.addActionListener(e -> mainCardLayout.show(mainPanel, "carsListScreen"));
 
-        JButton showAddCarBtn = createMenuButton("Add car");
+        JButton showAddCarBtn = createMenuButton("Add Car");
         showAddCarBtn.addActionListener(e -> mainCardLayout.show(mainPanel, "addCarScreen"));
 
         add(showCarsListBtn);
@@ -32,7 +32,7 @@ class MenuPanel extends JPanel {
     private static JButton createMenuButton(String text) {
         JButton button = new JButton(text);
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height + 8));
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, button.getPreferredSize().height));
         return button;
     }
 }

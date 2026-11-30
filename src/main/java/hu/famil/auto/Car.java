@@ -7,11 +7,11 @@ public class Car {
     private int year;
     private int startingKM;
 
-    public Car(String licensePlate, String brand, String type, int year, int startingKM) {
-        this.licensePlate = licensePlate;
+    public Car(String brand, String type, int year, String licensePlate, int startingKM) {
         this.brand = brand;
         this.type = type;
         this.year = year;
+        this.licensePlate = licensePlate;
         this.startingKM = startingKM;
     }
 

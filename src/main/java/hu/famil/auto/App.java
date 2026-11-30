@@ -22,7 +22,7 @@ public class App {
             CardLayout cardLayout = new CardLayout();
             JPanel mainPanel = new JPanel(cardLayout);
             mainPanel.add(new CarsListPanel(cars), "carsListScreen");
-            mainPanel.add(new AddCarPanel(), "addCarScreen");
+            mainPanel.add(new AddCarPanel(cars), "addCarScreen");
 
             frame.add(new MenuPanel(cardLayout, mainPanel), BorderLayout.WEST);
             frame.add(mainPanel);
