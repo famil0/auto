@@ -19,6 +19,14 @@ class TripData extends AbstractTableModel {
         return this.trips.get(rowIndex);
     }
 
+    public void deleteTrip(Trip t) {
+        trips.remove(t);
+    }
+
+    public void deleteTripsByCarID(String carID) {
+       trips.removeIf(t -> t.getCarID().equals(carID));
+    }
+
     @Override
     public int getRowCount() {
         return this.trips.size();

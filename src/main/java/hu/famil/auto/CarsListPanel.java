@@ -12,7 +12,7 @@ class CarsListPanel extends JPanel {
 
     private Car selectedCar;
 
-    public CarsListPanel(CarData cars, Consumer<Car> selectedCar) {
+    public CarsListPanel(CarData cars, TripData trips, Consumer<Car> selectedCar) {
         setLayout(new BorderLayout());
 
         JTable carsTable = new JTable(cars);
@@ -39,7 +39,9 @@ class CarsListPanel extends JPanel {
         JButton deleteBtn = new JButton("Delete Car");
 
         deleteBtn.addActionListener(e -> {
+            trips.deleteTripsByCarID(this.selectedCar.getID());
             cars.deleteCar(this.selectedCar);
+            selectedCar.accept(null);
         });
 
         bottomPanel.add(deleteBtn);

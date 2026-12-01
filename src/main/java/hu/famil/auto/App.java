@@ -25,7 +25,7 @@ public class App {
             ScreenNavigator.init(cardLayout, mainPanel);
 
             TripPanel tripPanel = new TripPanel(trips);
-            CarsListPanel carsListPanel = new CarsListPanel(cars, selectedCar -> {
+            CarsListPanel carsListPanel = new CarsListPanel(cars, trips, selectedCar -> {
                 tripPanel.setSelectedCar(selectedCar);
             });
             mainPanel.add(carsListPanel, "carsListScreen");
