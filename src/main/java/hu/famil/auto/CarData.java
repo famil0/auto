@@ -12,11 +12,31 @@ public class CarData extends AbstractTableModel {
     public CarData() {
         this.cars.add(new Car("Opel", "Zafira", 2017, "ABC-123", 10000));
         this.cars.add(new Car("Suzuki", "Swift", 2024, "AABB-037", 0));
-
     }
 
-    public void addCar(Car car) {
-        cars.add(car);
+    // adds new car to the list if the license plate has not been added
+    // returns an error message or an empty String if adding was successful
+    public String addCar(Car newCar) {
+        if (newCar.getBrand().equals("") || newCar.getType().equals("") || newCar.getYear() == -1
+                || newCar.getStartingKM() == -1) {
+            return "Some of the fields are empty!";
+        }
+        for (Car car : cars) {
+            if (newCar.getLicensePlate().equals(car.getLicensePlate())) {
+                return "This license plate is already in the database!";
+            }
+        }
+        cars.add(newCar);
+        return "";
+    }
+
+    public void deleteCar(Car car) {
+        cars.remove(car);
+        fireTableRowsDeleted(0, cars.size());
+    }
+
+    public Car getCarAt(int index) {
+        return cars.get(index);
     }
 
     @Override

@@ -11,7 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 class MenuPanel extends JPanel {
-    public MenuPanel(CardLayout mainCardLayout, JPanel mainPanel) {
+    public MenuPanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         setPreferredSize(new Dimension(200, 0));
@@ -20,10 +20,10 @@ class MenuPanel extends JPanel {
         add(menuLabel);
 
         JButton showCarsListBtn = createMenuButton("Show Cars");
-        showCarsListBtn.addActionListener(e -> mainCardLayout.show(mainPanel, "carsListScreen"));
+        showCarsListBtn.addActionListener(e -> ScreenNavigator.showCarsListScreen());
 
-        JButton showAddCarBtn = createMenuButton("Add Car");
-        showAddCarBtn.addActionListener(e -> mainCardLayout.show(mainPanel, "addCarScreen"));
+        JButton showAddCarBtn = createMenuButton("New Car");
+        showAddCarBtn.addActionListener(e -> ScreenNavigator.showAddCarScreen());
 
         add(showCarsListBtn);
         add(showAddCarBtn);

@@ -1,12 +1,14 @@
 package hu.famil.auto;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.GridLayout;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
@@ -32,14 +34,16 @@ class AddCarPanel extends JPanel {
 
         DocumentFilter f = new DocumentFilter() {
             @Override
-            public void insertString(FilterBypass fb, int offset, String string, AttributeSet attr) throws BadLocationException {
+            public void insertString(FilterBypass fb, int offset, String string, AttributeSet attr)
+                    throws BadLocationException {
                 if (string != null && string.matches("\\d*")) {
                     super.insertString(fb, offset, string, attr);
                 }
             }
 
             @Override
-            public void replace(FilterBypass fb, int offset, int length, String text, AttributeSet attrs) throws BadLocationException {
+            public void replace(FilterBypass fb, int offset, int length, String text, AttributeSet attrs)
+                    throws BadLocationException {
                 if (text != null && text.matches("\\d*")) {
                     super.replace(fb, offset, length, text, attrs);
                 }
@@ -63,12 +67,22 @@ class AddCarPanel extends JPanel {
 
         add(gridPanel, BorderLayout.NORTH);
 
+        JLabel error = new JLabel("", SwingConstants.CENTER);
+        error.setForeground(Color.RED);
+
         JPanel bottomPanel = new JPanel();
         JButton addBtn = new JButton("Add");
-        addBtn.addActionListener(e -> cars.addCar(new Car(brand.getText(), type.getText(),
-                Integer.parseInt(year.getText()), licensePlate.getText(), Integer.parseInt(startingKM.getText()))));
+        addBtn.addActionListener(e -> {
+            String errorMsg = cars.addCar(new Car(brand.getText(), type.getText(),
+                    Integer.parseInt(year.getText().equals("") ? "-1" : year.getText()), licensePlate.getText(), Integer.parseInt(startingKM.getText().equals("") ? "-1" : startingKM.getText())));
+            error.setText(errorMsg);
+            if (errorMsg.equals("")) {
+                ScreenNavigator.showCarsListScreen();
+            }
+        });
         bottomPanel.add(addBtn);
 
+        add(error, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
     }
 }
