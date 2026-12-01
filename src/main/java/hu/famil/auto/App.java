@@ -9,6 +9,7 @@ import javax.swing.SwingUtilities;
 
 public class App {
     private static CarData cars = new CarData();
+    private static TripData trips = new TripData();
 
     public static void main(String[] args) {
 
@@ -23,12 +24,14 @@ public class App {
             JPanel mainPanel = new JPanel(cardLayout);
             ScreenNavigator.init(cardLayout, mainPanel);
 
+            TripPanel tripPanel = new TripPanel(trips);
             CarsListPanel carsListPanel = new CarsListPanel(cars, selectedCar -> {
-                System.out.println(selectedCar);
+                tripPanel.setSelectedCar(selectedCar);
             });
             mainPanel.add(carsListPanel, "carsListScreen");
-
             mainPanel.add(new AddCarPanel(cars), "addCarScreen");
+            mainPanel.add(tripPanel, "showTripScreen");
+
 
             frame.add(new MenuPanel(), BorderLayout.WEST);
             frame.add(mainPanel);

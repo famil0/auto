@@ -25,8 +25,12 @@ class MenuPanel extends JPanel {
         JButton showAddCarBtn = createMenuButton("New Car");
         showAddCarBtn.addActionListener(e -> ScreenNavigator.showAddCarScreen());
 
+        JButton showTripBtn = createMenuButton("Show Trips");
+        showTripBtn.addActionListener(e -> ScreenNavigator.showTripScreen());
+
         add(showCarsListBtn);
         add(showAddCarBtn);
+        add(showTripBtn);
     }
 
     private static JButton createMenuButton(String text) {

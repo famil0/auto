@@ -10,8 +10,8 @@ public class CarData extends AbstractTableModel {
     private final String[] columnNames = { "Brand", "Type", "Year", "License Plate", "Starting KM" };
 
     public CarData() {
-        this.cars.add(new Car("Opel", "Zafira", 2017, "ABC-123", 10000));
-        this.cars.add(new Car("Suzuki", "Swift", 2024, "AABB-037", 0));
+        this.cars.add(new Car("123abc", "Opel", "Zafira", 2017, "ABC-123", 10000));
+        this.cars.add(new Car("456def", "Suzuki", "Swift", 2024, "AABB-037", 0));
     }
 
     // adds new car to the list if the license plate has not been added

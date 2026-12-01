@@ -3,6 +3,7 @@ package hu.famil.auto;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.util.UUID;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -73,7 +74,8 @@ class AddCarPanel extends JPanel {
         JPanel bottomPanel = new JPanel();
         JButton addBtn = new JButton("Add");
         addBtn.addActionListener(e -> {
-            String errorMsg = cars.addCar(new Car(brand.getText(), type.getText(),
+            String newUUID = UUID.randomUUID().toString();
+            String errorMsg = cars.addCar(new Car(newUUID, brand.getText(), type.getText(),
                     Integer.parseInt(year.getText().equals("") ? "-1" : year.getText()), licensePlate.getText(), Integer.parseInt(startingKM.getText().equals("") ? "-1" : startingKM.getText())));
             error.setText(errorMsg);
             if (errorMsg.equals("")) {
