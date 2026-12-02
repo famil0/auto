@@ -1,6 +1,5 @@
 package hu.famil.auto;
 
-import java.awt.CardLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 

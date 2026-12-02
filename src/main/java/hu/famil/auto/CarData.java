@@ -14,8 +14,8 @@ public class CarData extends AbstractTableModel {
         this.cars.add(new Car("456def", "Suzuki", "Swift", 2024, "AABB-037", 0));
     }
 
-    // adds new car to the list if the license plate has not been added
-    // returns an error message or an empty String if adding was successful
+    // adds a new car to the list if the license plate has not been in the list already 
+    // returns an error message, or an empty String if adding was successful
     public String addCar(Car newCar) {
         if (newCar.getBrand().equals("") || newCar.getType().equals("") || newCar.getYear() == -1
                 || newCar.getStartingKM() == -1) {
@@ -27,7 +27,7 @@ public class CarData extends AbstractTableModel {
             }
         }
         cars.add(newCar);
-        fireTableRowsInserted(0, cars.size());
+        fireTableDataChanged();
         return "";
     }
 

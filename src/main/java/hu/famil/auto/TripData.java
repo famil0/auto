@@ -19,12 +19,23 @@ class TripData extends AbstractTableModel {
         return this.trips.get(rowIndex);
     }
 
+    // adds a new trip to the list
+    // returns an error message, or an empty String if adding was successful
+    public String addTrip(Trip t) {
+        if (t.getStart() == -1 || t.getEnd() == -1 || t.getDateTime() == null) {
+            return "Some of the fields are empty!";
+        }
+        trips.add(t);
+        fireTableDataChanged();
+        return "";
+    }
+
     public void deleteTrip(Trip t) {
         trips.remove(t);
     }
 
     public void deleteTripsByCarID(String carID) {
-       trips.removeIf(t -> t.getCarID().equals(carID));
+        trips.removeIf(t -> t.getCarID().equals(carID));
     }
 
     @Override

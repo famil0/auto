@@ -90,8 +90,10 @@ class CarsListPanel extends JPanel {
         JButton addBtn = new JButton("Add Car");
         addBtn.addActionListener(e -> {
             String uuid = UUID.randomUUID().toString();
-            cars.addCar(new Car(uuid, brand.getText(), type.getText(), Integer.parseInt(year.getText()),
-                    licensePlate.getText(), Integer.parseInt(startingKM.getText())));
+            cars.addCar(new Car(uuid, brand.getText(), type.getText(),
+                    Integer.parseInt(year.getText().equals("") ? "-1" : year.getText()),
+                    licensePlate.getText(),
+                    Integer.parseInt(startingKM.getText().equals("") ? "-1" : startingKM.getText())));
         });
         addPanel.add(addBtn);
 
