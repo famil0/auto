@@ -29,9 +29,7 @@ public class App {
                 tripPanel.setSelectedCar(selectedCar);
             });
             mainPanel.add(carsListPanel, "carsListScreen");
-            mainPanel.add(new AddCarPanel(cars), "addCarScreen");
             mainPanel.add(tripPanel, "showTripScreen");
-
 
             frame.add(new MenuPanel(), BorderLayout.WEST);
             frame.add(mainPanel);

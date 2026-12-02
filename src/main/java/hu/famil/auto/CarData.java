@@ -27,6 +27,7 @@ public class CarData extends AbstractTableModel {
             }
         }
         cars.add(newCar);
+        fireTableRowsInserted(0, cars.size());
         return "";
     }
 

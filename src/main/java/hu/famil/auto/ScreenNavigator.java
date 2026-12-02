@@ -21,10 +21,6 @@ class ScreenNavigator {
         layout.show(container, "carsListScreen");
     }
 
-    public static void showAddCarScreen() {
-        layout.show(container, "addCarScreen");
-    }
-
     public static void showTripScreen() {
         layout.show(container, "showTripScreen");
     }
