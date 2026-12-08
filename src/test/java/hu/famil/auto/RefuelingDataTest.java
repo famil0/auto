@@ -106,4 +106,41 @@ public class RefuelingDataTest {
     public void testAvgConsumption_noRefuelings_returnsNull() {
         assertNull(data.avgConsumption(CAR_ID));
     }
+
+    // --- duplicate (overlap) rejection ---
+
+    @Test
+    public void testAddRefueling_duplicateOdometer_returnsError() {
+        data.addRefueling(new Refueling(CAR_ID, DT, 10000, 40.0, 15.0, 600.0, true, ""));
+        // same odometer, different date → rejected
+        String err = data.addRefueling(new Refueling(CAR_ID, DT.plusDays(3), 10000, 30.0, 15.0, 450.0, false, ""));
+        assertFalse(err.isEmpty());
+        assertEquals(1, data.getRowCount());
+    }
+
+    @Test
+    public void testAddRefueling_duplicateDateTime_returnsError() {
+        data.addRefueling(new Refueling(CAR_ID, DT, 10000, 40.0, 15.0, 600.0, true, ""));
+        // same date/time, different odometer → rejected
+        String err = data.addRefueling(new Refueling(CAR_ID, DT, 10500, 30.0, 15.0, 450.0, false, ""));
+        assertFalse(err.isEmpty());
+        assertEquals(1, data.getRowCount());
+    }
+
+    @Test
+    public void testAddRefueling_distinctValues_succeeds() {
+        data.addRefueling(new Refueling(CAR_ID, DT, 10000, 40.0, 15.0, 600.0, true, ""));
+        String err = data.addRefueling(new Refueling(CAR_ID, DT.plusDays(7), 10400, 38.0, 15.0, 570.0, true, ""));
+        assertEquals("", err);
+        assertEquals(2, data.getRowCount());
+    }
+
+    @Test
+    public void testAddRefueling_duplicateOnlyCheckedPerCar() {
+        // another car may share the same odometer / date/time
+        data.addRefueling(new Refueling(CAR_ID,      DT, 10000, 40.0, 15.0, 600.0, true, ""));
+        String err = data.addRefueling(new Refueling("other-car", DT, 10000, 35.0, 15.0, 525.0, true, ""));
+        assertEquals("", err);
+        assertEquals(2, data.getRowCount());
+    }
 }

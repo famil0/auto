@@ -78,7 +78,7 @@ class TripData extends AbstractTableModel {
      * @return an error message, or an empty string on success
      */
     public String addTrip(Trip t) {
-        String err = validate(t);
+        String err = validate(t, null);
         if (!err.isEmpty()) return err;
         trips.add(t);
         fireTableDataChanged();
@@ -99,7 +99,7 @@ class TripData extends AbstractTableModel {
     public String updateTrip(Trip t, int startKM, int endKM,
             LocalDateTime startDT, LocalDateTime endDT, String comment) {
         Trip temp = new Trip(t.getCarID(), startKM, endKM, startDT, endDT, comment);
-        String err = validate(temp);
+        String err = validate(temp, t);
         if (!err.isEmpty()) return err;
         t.setStartKM(startKM);
         t.setEndKM(endKM);
@@ -131,12 +131,15 @@ class TripData extends AbstractTableModel {
     }
 
     /**
-     * Validates the fields of a trip record.
+     * Validates the fields of a trip record, including a check that neither its
+     * time interval nor its odometer (km) range overlaps any existing trip of the same car.
      *
-     * @param t the trip to validate
+     * @param t           the trip to validate
+     * @param excludeTrip a trip to skip during the overlap check (the one being
+     *                    edited), or {@code null} when adding a new trip
      * @return an error message, or an empty string if valid
      */
-    private String validate(Trip t) {
+    private String validate(Trip t, Trip excludeTrip) {
         if (t.getStartKM() < 0) return "Start KM cannot be negative.";
         if (t.getEndKM() < 0) return "End KM cannot be negative.";
         if (t.getEndKM() < t.getStartKM()) return "End KM cannot be less than Start KM.";
@@ -144,6 +147,26 @@ class TripData extends AbstractTableModel {
         if (t.getEndDateTime() == null) return "End time is required (yyyy-MM-dd HH:mm).";
         if (!t.getEndDateTime().isAfter(t.getStartDateTime()))
             return "End time must be after Start time.";
+
+        // reject trips whose interval overlaps another trip of the same car,
+        // checked both on the time axis and on the odometer (km) axis
+        for (Trip other : trips) {
+            if (other == excludeTrip) continue;
+            if (!other.getCarID().equals(t.getCarID())) continue;
+
+            // km interval overlap: [aStart,aEnd] and [bStart,bEnd] overlap iff
+            // aStart < bEnd and bStart < aEnd
+            if (t.getStartKM() < other.getEndKM() && other.getStartKM() < t.getEndKM()) {
+                return "This trip's km range overlaps an existing trip for this car.";
+            }
+
+            // time interval overlap (only when both trips have both timestamps)
+            if (other.getStartDateTime() == null || other.getEndDateTime() == null) continue;
+            if (t.getStartDateTime().isBefore(other.getEndDateTime())
+                    && other.getStartDateTime().isBefore(t.getEndDateTime())) {
+                return "This trip's time interval overlaps an existing trip for this car.";
+            }
+        }
         return "";
     }
 

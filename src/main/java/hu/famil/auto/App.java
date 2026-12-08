@@ -65,7 +65,7 @@ public class App {
             mainPanel.add(wrap(refuelingPanel,  refuelingSidePanel), "showRefuelingScreen");
             mainPanel.add(statisticsPanel,                           "statisticsScreen");
 
-            frame.add(new MenuPanel(), BorderLayout.WEST);
+            frame.setJMenuBar(new AppMenuBar(frame));
             frame.add(mainPanel);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);

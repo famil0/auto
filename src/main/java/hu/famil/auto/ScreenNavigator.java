@@ -29,14 +29,4 @@ class ScreenNavigator {
     public static void show(String name) {
         layout.show(container, name);
     }
-
-    /** Navigates to the cars list screen. */
-    public static void showCarsListScreen() {
-        layout.show(container, "carsListScreen");
-    }
-
-    /** Navigates to the trips screen. */
-    public static void showTripScreen() {
-        layout.show(container, "showTripScreen");
-    }
 }

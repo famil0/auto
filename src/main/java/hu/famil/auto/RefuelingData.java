@@ -62,7 +62,7 @@ class RefuelingData extends AbstractTableModel {
      * @return an error message, or an empty string on success
      */
     public String addRefueling(Refueling r) {
-        String err = validate(r);
+        String err = validate(r, null);
         if (!err.isEmpty()) return err;
         refuelings.add(r);
         fireTableDataChanged();
@@ -86,7 +86,7 @@ class RefuelingData extends AbstractTableModel {
             double liters, double pricePerLiter, double paidAmount, boolean fullTank, String comment) {
         Refueling temp = new Refueling(r.getCarID(), dateTime, odometer,
                 liters, pricePerLiter, paidAmount, fullTank, comment);
-        String err = validate(temp);
+        String err = validate(temp, r);
         if (!err.isEmpty()) return err;
         r.setDateTime(dateTime);
         r.setOdometer(odometer);
@@ -141,17 +141,32 @@ class RefuelingData extends AbstractTableModel {
     }
 
     /**
-     * Validates the fields of a refueling record.
+     * Validates the fields of a refueling record, including a check that no other
+     * refueling of the same car shares the same timestamp or odometer reading.
      *
-     * @param r the record to validate
+     * @param r               the record to validate
+     * @param excludeRefueling a record to skip during the duplicate check (the one
+     *                         being edited), or {@code null} when adding a new record
      * @return an error message, or an empty string if valid
      */
-    private String validate(Refueling r) {
+    private String validate(Refueling r, Refueling excludeRefueling) {
         if (r.getDateTime() == null) return "Date is required (yyyy-MM-dd HH:mm).";
         if (r.getOdometer() < 0) return "Odometer cannot be negative.";
         if (r.getLiters() <= 0) return "Liters must be greater than 0.";
         if (r.getPricePerLiter() < 0) return "Price/liter cannot be negative.";
         if (r.getPaidAmount() < 0) return "Paid amount cannot be negative.";
+
+        // reject a refueling that duplicates another one of the same car
+        for (Refueling other : refuelings) {
+            if (other == excludeRefueling) continue;
+            if (!other.getCarID().equals(r.getCarID())) continue;
+            if (other.getOdometer() == r.getOdometer()) {
+                return "This car already has a refueling at odometer " + r.getOdometer() + ".";
+            }
+            if (r.getDateTime().equals(other.getDateTime())) {
+                return "This car already has a refueling at this date/time.";
+            }
+        }
         return "";
     }
 

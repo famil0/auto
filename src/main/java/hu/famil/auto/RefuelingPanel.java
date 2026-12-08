@@ -60,6 +60,9 @@ class RefuelingPanel extends JPanel {
         // date range pickers for the period filter
         DateTimePicker filterFrom = new DateTimePicker();
         DateTimePicker filterTo   = new DateTimePicker();
+        // start unfiltered: widest possible range so every refueling is shown
+        filterFrom.setLocalDateTime(LocalDateTime.of(1900, 1, 1, 0, 0));
+        filterTo.setLocalDateTime(LocalDateTime.of(2100, 12, 31, 23, 59));
 
         applyFilter = () -> sorter.setRowFilter(new RowFilter<RefuelingData, Integer>() {
             @Override

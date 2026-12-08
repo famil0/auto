@@ -58,6 +58,9 @@ class StatisticsPanel extends JPanel {
 
         DateTimePicker fromSpinner = new DateTimePicker();
         DateTimePicker toSpinner   = new DateTimePicker();
+        // start with the widest possible range so the first calculation covers all data
+        fromSpinner.setLocalDateTime(java.time.LocalDateTime.of(1900, 1, 1, 0, 0));
+        toSpinner.setLocalDateTime(java.time.LocalDateTime.of(2100, 12, 31, 23, 59));
         JButton calcBtn = new JButton("Calculate");
 
         filterPanel.add(carCombo);

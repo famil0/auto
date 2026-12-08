@@ -126,4 +126,57 @@ public class CarDataTest {
                 5300, 40.0, 15.0, 600.0, true, ""));
         assertEquals(5300, carData.getCurrentKM(car));
     }
+
+    // --- overlapping trip rejection ---
+
+    @Test
+    public void testAddTrip_overlappingInterval_returnsError() {
+        String carId = "car-overlap";
+        tripData.addTrip(new Trip(carId, 0, 100,
+                LocalDateTime.of(2024, 1, 1, 8, 0),
+                LocalDateTime.of(2024, 1, 1, 10, 0), ""));
+        // starts at 09:00, inside the existing 08:00–10:00 interval
+        String err = tripData.addTrip(new Trip(carId, 100, 200,
+                LocalDateTime.of(2024, 1, 1, 9, 0),
+                LocalDateTime.of(2024, 1, 1, 11, 0), ""));
+        assertFalse(err.isEmpty());
+    }
+
+    @Test
+    public void testAddTrip_nonOverlappingInterval_succeeds() {
+        String carId = "car-nooverlap";
+        tripData.addTrip(new Trip(carId, 0, 100,
+                LocalDateTime.of(2024, 1, 1, 8, 0),
+                LocalDateTime.of(2024, 1, 1, 10, 0), ""));
+        // starts exactly when the previous ended – no overlap
+        String err = tripData.addTrip(new Trip(carId, 100, 200,
+                LocalDateTime.of(2024, 1, 1, 10, 0),
+                LocalDateTime.of(2024, 1, 1, 12, 0), ""));
+        assertEquals("", err);
+    }
+
+    @Test
+    public void testAddTrip_overlappingKmRange_returnsError() {
+        String carId = "car-km-overlap";
+        tripData.addTrip(new Trip(carId, 55300, 55400,
+                LocalDateTime.of(2024, 1, 1, 8, 0),
+                LocalDateTime.of(2024, 1, 1, 10, 0), ""));
+        // km range 55340–55380 sits inside 55300–55400 (different time, still rejected)
+        String err = tripData.addTrip(new Trip(carId, 55340, 55380,
+                LocalDateTime.of(2024, 2, 1, 8, 0),
+                LocalDateTime.of(2024, 2, 1, 10, 0), ""));
+        assertFalse(err.isEmpty());
+    }
+
+    @Test
+    public void testAddTrip_overlapOnlyCheckedPerCar() {
+        // two different cars can have overlapping intervals
+        tripData.addTrip(new Trip("car-A", 0, 100,
+                LocalDateTime.of(2024, 1, 1, 8, 0),
+                LocalDateTime.of(2024, 1, 1, 10, 0), ""));
+        String err = tripData.addTrip(new Trip("car-B", 0, 100,
+                LocalDateTime.of(2024, 1, 1, 8, 0),
+                LocalDateTime.of(2024, 1, 1, 10, 0), ""));
+        assertEquals("", err);
+    }
 }
